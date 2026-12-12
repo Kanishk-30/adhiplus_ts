@@ -48,7 +48,7 @@ export default function TileAdhesivePage() {
       id: "flexible-adhesive",
       name: "P107 Platinum (Grey)", 
       description: "P107 (Platinum) Tile Adhesive is a cement based polymer integrated adhesie for vertified tiles and natural stones for internal and external applications.",
-      frontImage: "/products/PLATINUM TYPE3.JPEG",
+      frontImage: "/products/PLATINUM-TYPE3.png",
       suitableFor: [
         "Vertified tiles, glass mosaic tiles and natural stones",
         "Internal and external applications",
@@ -84,7 +84,7 @@ export default function TileAdhesivePage() {
       id: "standard-adhesive",
       name: "P107 Platinum (White)",
       description: "P107 (Platinum) Tile adhesive is a white cement-based polymer integrated adhesive for vertified tiles and natural stones for internal and external applications.",
-      frontImage: "/products/PLATINUM TYPE3.JPEG",
+      frontImage: "/products/PLATINUM-TYPE3.png",
       suitableFor: [
         "vertified tiles, glass mosaic tiles and natural stones",
         "Internal and external applications", 
