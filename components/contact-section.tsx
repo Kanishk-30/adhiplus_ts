@@ -172,14 +172,14 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" ref={sectionRef} className="py-20 bg-muted/30 relative overflow-hidden">
+    <section id="contact" ref={sectionRef} className="py-12 sm:py-16 lg:py-20 bg-muted/30 relative overflow-hidden pb-20">
       <div className="absolute inset-0 opacity-5">
         <div
-          className="absolute top-10 right-10 w-40 h-40 bg-accent rounded-full animate-pulse"
+          className="absolute top-10 right-10 w-32 sm:w-40 h-32 sm:h-40 bg-accent rounded-full animate-pulse"
           style={{ animationDelay: "1s" }}
         ></div>
         <div
-          className="absolute bottom-10 left-10 w-32 h-32 bg-primary rounded-full animate-pulse"
+          className="absolute bottom-10 left-10 w-24 sm:w-32 h-24 sm:h-32 bg-primary rounded-full animate-pulse"
           style={{ animationDelay: "3s" }}
         ></div>
       </div>
@@ -187,34 +187,34 @@ export function ContactSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div
-          className={`text-center mb-16 transform transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`text-center mb-8 sm:mb-12 lg:mb-16 transform transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 text-balance">Get In Touch</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-balance leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4 sm:mb-6 text-balance">Get In Touch</h2>
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto text-balance leading-relaxed">
             Ready to start your next project? Contact our expert team for personalized solutions and professional
             guidance.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
           {/* Contact Information - Updated with proper 2x2 grid alignment */}
           <div
             className={`transform transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
               }`}
             style={{ transitionDelay: "200ms" }}
           >
-            <div className="space-y-8 h-full flex flex-col">
+            <div className="space-y-6 sm:space-y-8 h-full flex flex-col">
               <div>
-                <h3 className="text-2xl font-bold text-primary mb-6">Contact Information</h3>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <h3 className="text-xl sm:text-2xl font-bold text-primary mb-4 sm:mb-6">Contact Information</h3>
+                <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
                   We're here to help you find the perfect construction materials for your project. Reach out to us
                   through any of the following channels.
                 </p>
               </div>
 
               {/* Contact Info Cards - Perfect 2x2 Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-1">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon
                   const parallax = getCardParallax(index)
@@ -222,25 +222,25 @@ export function ContactSection() {
                   return (
                     <Card
                       key={index}
-                      className="p-4 hover:shadow-xl hover:scale-[1.02] transition-all duration-500 group h-full flex flex-col justify-between"
+                      className="p-3 sm:p-4 hover:shadow-xl hover:scale-[1.02] transition-all duration-500 group h-full flex flex-col justify-between"
                       style={{
                         transform: `translate(${parallax.x}px, ${parallax.y}px)`,
                         willChange: 'transform'
                       }}
                     >
-                      <div className="flex flex-col items-start space-y-3 h-full">
-                        <div className="bg-accent/10 p-3 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110 self-center">
-                          <Icon className="w-5 h-5 text-accent transition-colors duration-300 group-hover:text-primary" />
+                      <div className="flex flex-col items-start space-y-2 sm:space-y-3 h-full">
+                        <div className="bg-accent/10 p-2 sm:p-3 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110 self-center">
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-accent transition-colors duration-300 group-hover:text-primary" />
                         </div>
                         <div className="text-center flex-1 flex flex-col justify-center w-full">
-                          <h4 className="font-semibold text-primary mb-2 transition-colors duration-300 group-hover:text-accent text-sm">
+                          <h4 className="font-semibold text-primary mb-1 sm:mb-2 transition-colors duration-300 group-hover:text-accent text-xs sm:text-sm">
                             {info.title}
                           </h4>
-                          <div className="space-y-1">
+                          <div className="space-y-0.5 sm:space-y-1">
                             {info.details.map((detail, detailIndex) => (
                               <p
                                 key={detailIndex}
-                                className="text-xs text-muted-foreground transition-colors duration-300 group-hover:text-foreground break-words leading-relaxed"
+                                className="text-[10px] sm:text-xs text-muted-foreground transition-colors duration-300 group-hover:text-foreground break-words leading-relaxed"
                               >
                                 {detail}
                               </p>
@@ -254,27 +254,27 @@ export function ContactSection() {
               </div>
 
               {/* Social Links - Maintained spacing */}
-              <div className="pt-6">
-                <h4 className="font-semibold text-primary mb-4">Follow Us</h4>
-                <div className="flex flex-wrap gap-3">
+              <div className="pt-4 sm:pt-6">
+                <h4 className="font-semibold text-primary mb-3 sm:mb-4 text-sm sm:text-base">Follow Us</h4>
+                <div className="flex flex-wrap gap-2 sm:gap-3">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent"
+                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent text-xs sm:text-sm"
                   >
                     PSFC India
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent"
+                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent text-xs sm:text-sm"
                   >
                     Facebook
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent"
+                    className="transform transition-all duration-300 hover:scale-110 hover:shadow-lg bg-transparent text-xs sm:text-sm"
                   >
                     Instagram
                   </Button>
@@ -289,25 +289,25 @@ export function ContactSection() {
               }`}
             style={{ transitionDelay: "400ms" }}
           >
-            <Card className="p-8 hover:shadow-xl transition-all duration-500 h-full">
-              <CardHeader className="p-0 mb-6">
-                <CardTitle className="text-2xl text-primary">Send Us an Inquiry</CardTitle>
+            <Card className="p-4 sm:p-6 lg:p-8 hover:shadow-xl transition-all duration-500 h-full">
+              <CardHeader className="p-0 mb-4 sm:mb-6">
+                <CardTitle className="text-xl sm:text-2xl text-primary">Send Us an Inquiry</CardTitle>
               </CardHeader>
 
               <CardContent className="p-0">
                 {isSubmitted ? (
-                  <div className="text-center py-12 animate-fade-in-up">
-                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4 animate-bounce" />
-                    <h3 className="text-xl font-semibold text-primary mb-2">Thank You!</h3>
-                    <p className="text-muted-foreground">
+                  <div className="text-center py-8 sm:py-12 animate-fade-in-up">
+                    <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-green-500 mx-auto mb-3 sm:mb-4 animate-bounce" />
+                    <h3 className="text-lg sm:text-xl font-semibold text-primary mb-2">Thank You!</h3>
+                    <p className="text-sm sm:text-base text-muted-foreground">
                       Your inquiry has been submitted successfully. We'll get back to you soon.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div className="group">
-                        <Label htmlFor="name" className="transition-colors duration-300 group-hover:text-accent">
+                        <Label htmlFor="name" className="transition-colors duration-300 group-hover:text-accent text-sm sm:text-base">
                           Full Name *
                         </Label>
                         <Input
@@ -321,7 +321,7 @@ export function ContactSection() {
                         />
                       </div>
                       <div className="group">
-                        <Label htmlFor="email" className="transition-colors duration-300 group-hover:text-accent">
+                        <Label htmlFor="email" className="transition-colors duration-300 group-hover:text-accent text-sm sm:text-base">
                           Email Address *
                         </Label>
                         <Input
@@ -336,9 +336,9 @@ export function ContactSection() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
-                        <Label htmlFor="phone">Phone Number *</Label>
+                        <Label htmlFor="phone" className="text-sm sm:text-base">Phone Number *</Label>
                         <Input
                           id="phone"
                           type="tel"
@@ -350,7 +350,7 @@ export function ContactSection() {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="company">Company Name</Label>
+                        <Label htmlFor="company" className="text-sm sm:text-base">Company Name</Label>
                         <Input
                           id="company"
                           type="text"
@@ -384,7 +384,7 @@ export function ContactSection() {
                         </SelectContent>
                       </Select>
                       {errors.productInterest && (
-                        <p className="text-red-500 text-sm mt-1 font-medium">
+                        <p className="text-red-500 text-xs sm:text-sm mt-1 font-medium">
                           Please select your product of interest
                         </p>
                       )}
@@ -392,13 +392,13 @@ export function ContactSection() {
 
 
                     <div>
-                      <Label htmlFor="message">Message *</Label>
+                      <Label htmlFor="message" className="text-sm sm:text-base">Message *</Label>
                       <Textarea
                         id="message"
                         value={formData.message}
                         onChange={(e) => handleInputChange("message", e.target.value)}
                         required
-                        className="mt-1 min-h-[120px]"
+                        className="mt-1 min-h-[100px] sm:min-h-[120px]"
                         placeholder="Tell us about your project requirements..."
                       />
                     </div>

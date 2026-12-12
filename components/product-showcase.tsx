@@ -151,7 +151,7 @@ export function ProductShowcase() {
   }
 
   return (
-    <section id="products" className="py-16 bg-background relative overflow-hidden">
+    <section id="products" className="py-12 sm:py-16 bg-background relative overflow-hidden pb-20">
       <div className="absolute inset-0 opacity-5">
         <div
           className="absolute top-20 left-10 w-32 h-32 bg-accent rounded-full animate-pulse"
@@ -209,7 +209,7 @@ export function ProductShowcase() {
                   <div className="flex flex-col lg:flex-row">
                     {/* Image */}
                     <div className="lg:w-1/2 relative overflow-hidden">
-                      <div className="relative h-64 lg:h-80 overflow-hidden">
+                      <div className="relative h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden">
                         <img
                           src={product.image || "/placeholder.svg"}
                           alt={product.title}
@@ -217,11 +217,12 @@ export function ProductShowcase() {
                           style={{
                             transform: `translateY(${parallaxOffset}px) scale(1.1)`,
                             transformOrigin: "center center",
+                            objectPosition: "center center",
                           }}
                         />
                       </div>
-                      <div className="absolute top-6 left-6 bg-primary p-3 rounded-full transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
-                        <Icon className="w-6 h-6 text-primary-foreground" />
+                      <div className="absolute top-4 sm:top-6 left-4 sm:left-6 bg-primary p-2 sm:p-3 rounded-full transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
                       </div>
                     </div>
 

@@ -611,8 +611,8 @@ html {
 
   /* Hero Adhiplus Title - Same font as header */
   .adhiplus-hero-title {
-    font-family: 'Bebas Neue', 'Anton', 'Oswald', 'Impact', 'Arial Black', sans-serif !important;
-    font-weight: 300 !important;
+    font-family: var(--font-bebas-neue), 'Bebas Neue', 'Anton', 'Oswald', 'Impact', 'Arial Black', sans-serif !important;
+    font-weight: 400 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.05em !important;
     line-height: 0.9 !important;

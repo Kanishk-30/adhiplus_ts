@@ -26,6 +26,7 @@ export function HeroSection() {
   const [prevImageIndex, setPrevImageIndex] = useState<number | null>(null)
   const [isReducedMotion, setIsReducedMotion] = useState(false)
   const [imagesLoaded, setImagesLoaded] = useState(false)
+  const [isTitleActive, setIsTitleActive] = useState(false)
   const currentRef = useRef(0)
 
   // Preload images
@@ -116,13 +117,13 @@ export function HeroSection() {
                 key={index}
                 src={image}
                 alt={`Hero background ${index + 1}`}
-                className={`absolute inset-0 w-full h-full object-cover will-change-transform ${
-                  shouldShow && !isReducedMotion ? "hero-zoom" : ""
-                } ${shouldShow ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 w-full h-full object-cover will-change-transform ${shouldShow && !isReducedMotion ? "hero-zoom" : ""
+                  } ${shouldShow ? "opacity-100" : "opacity-0"}`}
                 style={{
                   // New image fades in on top; old one stays fully visible underneath
                   zIndex: isActive ? 2 : isPrev ? 1 : 0,
                   transition: isReducedMotion ? "none" : `opacity ${FADE_DURATION}ms ease-in-out`,
+                  objectPosition: "center center",
                 }}
               />
             )
@@ -134,27 +135,39 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 sm:px-8 lg:px-10 max-w-3xl mx-auto select-none">
+      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 xl:px-10 max-w-3xl mx-auto select-none pb-20">
         <div className={`transition-all duration-1000 ${isVisible ? "animate-fade-in-up" : "opacity-0 translate-y-8"}`}>
-          <div className="flex flex-col items-center justify-center mb-6 group space-y-4">
+          <div className="flex flex-col items-center justify-center mb-4 sm:mb-6 group space-y-3 sm:space-y-4">
             <img
               src="/hero-logo.png"
               alt="Adhiplus Logo"
-              className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 object-contain transition-transform duration-300 group-hover:scale-110"
+              className="h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 object-contain transition-transform duration-300 group-hover:scale-110"
               onError={(e) => {
                 e.currentTarget.style.display = "none"
               }}
             />
-            <h1 className="adhiplus-hero-title text-4xl sm:text-5xl md:text-7xl text-white leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] transition-all duration-300 hover:text-accent">
+            <h1
+              className="adhiplus-hero-title text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-white leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] transition-all duration-300 cursor-pointer hover:text-accent active:text-accent"
+              style={{ color: isTitleActive ? "var(--accent)" : "" }}
+              onClick={() => setIsTitleActive(!isTitleActive)}
+              onTouchStart={() => setIsTitleActive(true)}
+              onTouchEnd={() => setIsTitleActive(false)}
+            >
               ADHIPLUS
             </h1>
           </div>
 
-          <p className="text-base sm:text-lg md:text-xl font-medium text-white mb-8 leading-relaxed text-center max-w-xl mx-auto [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]">
-            Premium construction materials engineered for excellence. Your trusted partner in tile adhesive, epoxy, and grout solutions.
-          </p>
+          <div className="mb-6 sm:mb-8 text-center max-w-3xl mx-auto">
+            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold tracking-normal text-accent mb-2 sm:mb-3 [text-shadow:0_2px_6px_rgba(0,0,0,0.35)]">
+              ENGINEERED FOR LASTING BOND
+            </h2>
 
-          <div className="flex flex-col sm:flex-row sm:justify-center gap-4">
+            <p className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-[0.15em] sm:tracking-[0.2em] text-white leading-relaxed [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]">
+              ADVANCED TILE ADHESIVE SOLUTION
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
             <Button
               size="lg"
               className="bg-accent hover:bg-accent/90 text-accent-foreground transform transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto"
@@ -176,7 +189,7 @@ export function HeroSection() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <div className="absolute bottom-20 sm:bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center hover:border-white transition-colors duration-300">
           <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse hover:bg-white transition-colors duration-300"></div>
         </div>
